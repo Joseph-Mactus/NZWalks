@@ -27,9 +27,10 @@ namespace TestApp.Controllers
             return Ok(mapper.Map<AddWalkRequestDTO>(WalkDomain));
         }
         [HttpGet]
-        public async Task<IActionResult> GetAllWalks([FromQuery]string? filterOn, [FromQuery] string? filterquery)
+        public async Task<IActionResult> GetAllWalks([FromQuery]string? filterOn, [FromQuery] string? filterquery,
+            [FromQuery] string? sortBy, [FromQuery] bool? isAscending )
         {
-            var WalkDomain = await walksRepository.GetAllWalk( filterOn,filterquery);
+            var WalkDomain = await walksRepository.GetAllWalk( filterOn,filterquery,sortBy ,isAscending ?? true);
             return Ok(mapper.Map<List<WalkDTO>>(WalkDomain));
         }
 

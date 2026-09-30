@@ -32,14 +32,28 @@ namespace TestApp.Repositories
             return existingWalk;
         }
 
-        public async Task<List<Walk>> GetAllWalk(string? filterOn = null, string? filterQuery = null)
+        public async Task<List<Walk>> GetAllWalk(string? filterOn = null, string? filterQuery = null,
+            string? sortBy = null, bool isAscending = true)
             {
             //return await dbContext.Walks.Include("Region").Include("Difficulty"). ToListAsync();
             var walk = dbContext.Walks.Include("Region").Include("Difficulty").AsQueryable();  
             if(string.IsNullOrWhiteSpace(filterOn)==false && string.IsNullOrWhiteSpace(filterQuery) == false)
             {
                 walk=walk.Where(x=>x.Name.Contains(filterQuery));
-            } 
+            }
+
+            //filtering 
+            if (string.IsNullOrWhiteSpace(sortBy) == false)
+            {
+                if (sortBy.Equals("Name", StringComparison.OrdinalIgnoreCase))
+                {
+                    walk = isAscending ? walk.OrderBy(x => x.Name) : walk.OrderByDescending(x => x.Name);
+                }
+                if (sortBy.Equals("Length", StringComparison.OrdinalIgnoreCase))
+                {
+                    walk = isAscending ? walk.OrderBy(X => X.LengthInKm): walk.OrderByDescending(x => x.LengthInKm);
+                }
+            }
 
             return await walk.ToListAsync();
         }
