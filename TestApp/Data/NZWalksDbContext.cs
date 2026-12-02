@@ -16,6 +16,9 @@ namespace TestApp.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Walk>()
+    .Property(w => w.Id)
+    .HasDefaultValueSql("NEWID()");
             var difficulties = new List<Difficulty>()
             {
                 new Difficulty

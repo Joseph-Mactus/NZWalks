@@ -115,11 +115,10 @@ namespace TestApp.Migrations
 
             modelBuilder.Entity("TestApp.Models.Domain.Walk", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -133,6 +132,10 @@ namespace TestApp.Migrations
 
                     b.Property<double>("LengthInKm")
                         .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("RegionId")
                         .HasColumnType("uniqueidentifier");

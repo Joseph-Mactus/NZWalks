@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TestApp.Models.Domain;
 using TestApp.Models.DTO;
@@ -28,9 +29,9 @@ namespace TestApp.Controllers
         }
         [HttpGet]
         public async Task<IActionResult> GetAllWalks([FromQuery]string? filterOn, [FromQuery] string? filterquery,
-            [FromQuery] string? sortBy, [FromQuery] bool? isAscending )
+            [FromQuery] string? sortBy, [FromQuery] bool? isAscending , [FromQuery] int pagenumber = 1, [FromQuery] int pagesize=1000)
         {
-            var WalkDomain = await walksRepository.GetAllWalk( filterOn,filterquery,sortBy ,isAscending ?? true);
+            var WalkDomain = await walksRepository.GetAllWalk( filterOn,filterquery,sortBy ,isAscending ?? true ,pagenumber,pagesize);
             return Ok(mapper.Map<List<WalkDTO>>(WalkDomain));
         }
 

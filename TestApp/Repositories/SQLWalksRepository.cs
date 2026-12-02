@@ -33,13 +33,16 @@ namespace TestApp.Repositories
         }
 
         public async Task<List<Walk>> GetAllWalk(string? filterOn = null, string? filterQuery = null,
-            string? sortBy = null, bool isAscending = true)
+            string? sortBy = null, bool isAscending = true, int pagenumber = 1, int pagesize = 1000)
             {
             //return await dbContext.Walks.Include("Region").Include("Difficulty"). ToListAsync();
             var walk = dbContext.Walks.Include("Region").Include("Difficulty").AsQueryable();  
             if(string.IsNullOrWhiteSpace(filterOn)==false && string.IsNullOrWhiteSpace(filterQuery) == false)
             {
-                walk=walk.Where(x=>x.Name.Contains(filterQuery));
+                if (filterOn.Equals("Name", StringComparison.OrdinalIgnoreCase))
+                {
+                    walk = walk.Where(x => x.Name.Contains(filterQuery));
+                } 
             }
 
             //filtering 
@@ -54,8 +57,11 @@ namespace TestApp.Repositories
                     walk = isAscending ? walk.OrderBy(X => X.LengthInKm): walk.OrderByDescending(x => x.LengthInKm);
                 }
             }
+            //Pagination
+            var skipPages = (pagenumber - 1) * pagesize;
 
-            return await walk.ToListAsync();
+
+            return await walk.Skip(skipPages).Take(pagesize).ToListAsync();
         }
 
         public async Task<Walk> GetById(Guid id)
