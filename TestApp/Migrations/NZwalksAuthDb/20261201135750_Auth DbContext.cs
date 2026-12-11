@@ -1,14 +1,14 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-#nullable disable
+#nullable disable 
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+#pragma warning disable CA1814
 
 namespace TestApp.Migrations.NZwalksAuthDb
 {
     /// <inheritdoc />
-    public partial class AuthDbContext : Migration
+    public partial class AuthDbContext : Migration 
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
