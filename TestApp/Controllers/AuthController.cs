@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using TestApp.Models.DTO;
+using TestApp.Repositories;
 
 namespace TestApp.Controllers
 {
@@ -10,10 +11,12 @@ namespace TestApp.Controllers
     public class AuthController : ControllerBase
     {
         private readonly UserManager<IdentityUser> userManager;
+        private readonly ItokenRepository itokenRepository;
 
-        public AuthController(UserManager<IdentityUser> userManager)
+        public AuthController(UserManager<IdentityUser> userManager ,ItokenRepository itokenRepository)
         {
             this.userManager = userManager;
+            this.itokenRepository = itokenRepository;
         }
 
         [HttpPost]
@@ -48,8 +51,17 @@ namespace TestApp.Controllers
             {
                 var checkUserPassword = await userManager.CheckPasswordAsync(user, loginRequestDto.Password);
                 if (checkUserPassword)
-                {
-                    return Ok("User login successful");
+                {  
+                        var roles = await userManager.GetRolesAsync(user);
+                        if (roles != null)
+                        {
+                            var jwtToken = itokenRepository.CreateJwtToken(user, roles.ToList());
+                        var response = new LoginResponseDTO
+                        {
+                            JWT=jwtToken
+                        };
+                            return Ok(response );
+                        }  
                 }
             }
             return BadRequest("Something went wrong ");

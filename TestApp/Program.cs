@@ -20,6 +20,7 @@ builder.Services.AddDbContext<NZwalksAuthDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("AuthConnectionString")));
 builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();
 builder.Services.AddScoped<IWalksRepository, SQLWalksRepository>();
+builder.Services.AddScoped<ItokenRepository,TokenRepository>();
 builder.Services.AddAutoMapper(a => { }, typeof(AutoMapperProfile));
 
 builder.Services.AddIdentityCore<IdentityUser>()
@@ -47,8 +48,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             ValidIssuer=builder.Configuration["jwt:Issuer"],
-            ValidAudience = builder.Configuration["jwt:Audience"],
-            IssuerSigningKey=new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:key"]))
+            ValidAudiences = new[] { builder.Configuration["Jwt:Audience"] },
+            IssuerSigningKey =new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:key"]))
 
         }
     );

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ namespace TestApp.Controllers
             this.mapper = mapper;
         }
         [HttpGet]
+        [Authorize(Roles ="Reader")]
         public async Task <IActionResult> GetAllRegions()
         {
             
@@ -44,6 +46,7 @@ namespace TestApp.Controllers
 
         }
         [HttpGet]
+        [Authorize(Roles = "Reader")]
         [Route("{id:guid}")]
         public async Task <IActionResult> GetRegionsById([FromRoute] Guid id)
         {
@@ -71,6 +74,7 @@ namespace TestApp.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Writer")]
         public async Task <IActionResult> CreateRegion([FromBody] AddRegionDTO addRegionDTO)
         {
             if (ModelState.IsValid)
@@ -92,6 +96,7 @@ namespace TestApp.Controllers
 
         [HttpPut]
         [Route("{id:guid}")]
+        [Authorize(Roles = "Writer")]
         public async Task <IActionResult> UpdateRegion([FromRoute] Guid id, [FromBody] UpdateRegionDTO updateRegionDTO)
         {
             //var regionModel = new Region
@@ -122,6 +127,7 @@ namespace TestApp.Controllers
 
         [HttpDelete]
         [Route("{id:guid}")]
+        [Authorize(Roles = "Writer")]
         public async Task <IActionResult> deleteRegion([FromRoute] Guid id)
         {
             var regionDomain =await regionRepository.DeleteRegion(id);
